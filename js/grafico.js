@@ -1,7 +1,7 @@
 // Gráfico de linha em SVG: uma série, um eixo e o valor exato ao passar o mouse.
 
 const NS = 'http://www.w3.org/2000/svg';
-const MARGEM = { topo: 10, direita: 14, base: 28, esquerda: 48 };
+const MARGEM = { topo: 24, direita: 14, base: 28, esquerda: 48 };
 const numero = new Intl.NumberFormat('pt-BR');
 
 function criar(tipo, atributos, texto) {
@@ -49,12 +49,12 @@ export class Grafico {
       partes.push(criar('text', { x: x(valor), y: altura - 6, 'text-anchor': lado, fill: '#47617a', 'font-size': 14 }, valor === fim ? `${numero.format(valor)} voos` : numero.format(valor)));
     }
     for (const valor of mudancas) {
-      partes.push(criar('line', { x1: x(valor), x2: x(valor), y1: y(1), y2: y(0), stroke: '#47617a', 'stroke-dasharray': '4 4' }));
+      partes.push(criar('line', { x1: x(valor), x2: x(valor), y1: 4, y2: y(0), stroke: '#47617a', 'stroke-dasharray': '4 4' }));
     }
     if (mudancas.length) {
       const px = x(mudancas.at(-1));
       const cabe = px < largura - 130;
-      partes.push(criar('text', { x: px + (cabe ? 6 : -6), y: y(0) - 8, 'text-anchor': cabe ? 'start' : 'end', fill: '#12304a', 'font-size': 14 }, 'o mundo mudou'));
+      partes.push(criar('text', { x: px + (cabe ? 6 : -6), y: 14, 'text-anchor': cabe ? 'start' : 'end', fill: '#12304a', 'font-size': 14 }, 'o mundo mudou'));
     }
     partes.push(criar('polyline', { points: this.visiveis.map(({ px, py }) => `${px.toFixed(1)},${py.toFixed(1)}`).join(' '), fill: 'none', stroke: '#d43f14', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
     this.mira = criar('g', { visibility: 'hidden' });
