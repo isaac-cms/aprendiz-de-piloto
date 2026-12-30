@@ -1,0 +1,6 @@
+{
+  "name": "aprendiz-de-piloto",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test testes/*.test.js" }
+}

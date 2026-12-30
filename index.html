@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aprendiz de piloto</title>
+  <meta name="description" content="Veja uma IA aprender a pousar um foguete do zero, na sua frente. Mude o vento, acompanhe o gráfico e tente ganhar dela.">
+  <meta name="theme-color" content="#a9dcf5">
+  <meta property="og:title" content="Aprendiz de piloto">
+  <meta property="og:description" content="Uma IA que aprende a pousar um foguete do zero, na sua frente.">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main>
+    <section class="jogo" aria-labelledby="titulo">
+      <div class="ceu">
+        <canvas id="ceu" role="img" aria-label="Foguetes tentando pousar em uma plataforma no mar"></canvas>
+        <div class="ceu__texto">
+          <h1 id="titulo">Aprendiz de piloto</h1>
+          <p id="legenda">Esta IA nunca pilotou. Cada foguete é uma tentativa, e todos aprendem juntos.</p>
+        </div>
+        <p class="placar" id="placar" role="status"></p>
+        <div class="toque" id="toque" hidden>
+          <button type="button" data-acao="2" aria-label="Empurrar para a esquerda">◀</button>
+          <button type="button" data-acao="1" aria-label="Ligar o motor">▲</button>
+          <button type="button" data-acao="3" aria-label="Empurrar para a direita">▶</button>
+        </div>
+      </div>
+
+      <div class="painel">
+        <dl class="numeros">
+          <div><dt>pousos nos últimos 100 voos</dt><dd id="taxa">0%</dd></div>
+          <div><dt>voos de treino</dt><dd id="voos">0</dd></div>
+        </dl>
+        <figure class="grafico">
+          <figcaption>Pousos a cada 100 voos, ao longo do treino</figcaption>
+          <div id="grafico"></div>
+        </figure>
+
+        <div class="controles">
+          <fieldset>
+            <legend>Velocidade</legend>
+            <label><input type="radio" name="ritmo" value="lento"><span>Real</span></label>
+            <label><input type="radio" name="ritmo" value="rapido" checked><span>Rápida</span></label>
+            <label><input type="radio" name="ritmo" value="turbo"><span>Turbo</span></label>
+          </fieldset>
+          <label class="barra">Vento <output id="valor-vento">nenhum</output>
+            <input type="range" id="vento" min="-1.5" max="1.5" step="0.5" value="0"></label>
+          <label class="barra">Gravidade <output id="valor-gravidade">normal</output>
+            <input type="range" id="gravidade" min="2" max="4" step="0.5" value="3"></label>
+          <label class="marca"><input type="checkbox" id="pensamento"> Mostrar o que ela aprendeu</label>
+          <div class="botoes">
+            <button type="button" class="cheio" id="jogar">Jogar contra a IA</button>
+            <button type="button" id="pausar">Pausar</button>
+            <button type="button" id="recomecar">Recomeçar do zero</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco">
+      <h2>Ninguém ensina a pilotar</h2>
+      <ol class="passos">
+        <li><h3>Tentar</h3><p>A cada instante a IA escolhe: nada, subir, esquerda ou direita. No começo, quase tudo é sorteio.</p></li>
+        <li><h3>Receber uma nota</h3><p>Pousar vale pontos. Cair, fugir da tela ou demorar demais tira. Chegar mais perto ajuda um pouco.</p></li>
+        <li><h3>Lembrar</h3><p>Ela guarda quanto valeu cada escolha em cada uma das 3.087 situações e passa a repetir o que deu certo.</p></li>
+      </ol>
+      <p class="texto">Essa técnica se chama Q-learning e é um tipo de aprendizado por reforço. Aqui, ela foi programada em JavaScript puro, sem biblioteca de IA.</p>
+    </section>
+
+    <section class="bloco bloco--mar">
+      <h2>O treino funciona sempre?</h2>
+      <div class="duas">
+        <div>
+          <p>Repeti o treino 30 vezes, cada uma com sorteios diferentes, e testei cada IA em 500 voos que ela nunca tinha feito.</p>
+          <p>Com 2 mil voos, metade das IAs chegou a 97% de pousos ou mais. A pior chegou a 84%.</p>
+        </div>
+        <table>
+          <caption>Pousos em voos de teste, em 30 treinos</caption>
+          <thead><tr><th scope="col">Voos de treino</th><th scope="col">Pior</th><th scope="col">Mediana</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0</th><td>0%</td><td>0%</td></tr>
+            <tr><th scope="row">500</th><td>16%</td><td>30%</td></tr>
+            <tr><th scope="row">1.000</th><td>31%</td><td>55%</td></tr>
+            <tr><th scope="row">2.000</th><td>84%</td><td>97%</td></tr>
+            <tr><th scope="row">8.000</th><td>94%</td><td>99%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="texto"><strong>O que ela não faz:</strong> só sabe pousar neste mundo. Com um vento forte que ela não conhecia, a mediana cai para 36%. Aí ela volta a arriscar e, com mais 4 mil voos, chega a 94%.</p>
+    </section>
+  </main>
+  <footer>
+    <p>Projeto de estudo de <a href="https://github.com/isaac-cms">Isaac Cardoso</a></p>
+    <p><a href="https://github.com/isaac-cms/aprendiz-de-piloto">Ver o código</a></p>
+  </footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
